@@ -108,7 +108,11 @@
     "toolSimplePricelist": "Simple Cjenovnik",
     "opis2Label": "Opis 2",
     "opis2Hint": "(dodatni opis, manji font)",
-    "placeholderDescription2": "Drugi opis (opciono)"
+    "placeholderDescription2": "Drugi opis (opciono)",
+    "searchSectionHeader": "Pretraga artikala",
+    "searchOn": "Pretraga je UKLJUČENA ✓",
+    "searchOff": "Pretraga je ISKLJUČENA",
+    "searchToggleHint": "Uključi da gosti na cjenovniku vide polje za pretragu artikala (čuva se odmah)"
   },
   "en": {
     "pageTitle": "Admin Panel - Menu Management",
@@ -219,7 +223,11 @@
     "toolSimplePricelist": "Simple Price List",
     "opis2Label": "Description 2",
     "opis2Hint": "(extra description, smaller font)",
-    "placeholderDescription2": "Second description (optional)"
+    "placeholderDescription2": "Second description (optional)",
+    "searchSectionHeader": "Item search",
+    "searchOn": "Search is ON ✓",
+    "searchOff": "Search is OFF",
+    "searchToggleHint": "Turn on to show guests a search field on the price list (saved immediately)"
   },
   "de": {
     "pageTitle": "Admin-Panel - Menü-Verwaltung",
@@ -330,6 +338,10 @@
     "toolSimplePricelist": "Einfache Preisliste",
     "opis2Label": "Beschreibung 2",
     "opis2Hint": "(zusätzliche Beschreibung, kleinere Schrift)",
-    "placeholderDescription2": "Zweite Beschreibung (optional)"
+    "placeholderDescription2": "Zweite Beschreibung (optional)",
+    "searchSectionHeader": "Artikelsuche",
+    "searchOn": "Suche ist EIN ✓",
+    "searchOff": "Suche ist AUS",
+    "searchToggleHint": "Einschalten, damit Gäste ein Suchfeld in der Preisliste sehen (wird sofort gespeichert)"
   }
 }

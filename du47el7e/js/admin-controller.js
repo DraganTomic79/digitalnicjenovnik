@@ -224,7 +224,7 @@ class AdminController {
         'facebookUrl', 'youtubeUrl', 'twitterUrl', 'tiktokUrl',
         'footerEnabled', 'footerPreview', 'sacuvajFooter', 'resetFooter',
         'currencyCode', 'saveCurrency', 'resetCurrency',
-        'pageTitle', 'sacuvajNaziv', 'resetNaziv',
+        'pageTitle', 'sacuvajNaziv', 'resetNaziv', 'searchEnabled',
         'brandColor', 'brandColorHex', 'brandFont', 'sacuvajIzgled', 'resetIzgled',
         'backgroundMode', 'backgroundColor', 'backgroundColorHex'
       ] 
@@ -324,6 +324,7 @@ class AdminController {
         footerPreview: 'footerPreview', 
         sacuvajFooter: 'sacuvajFooterBtn', 
         resetFooter: 'resetFooterBtn', 
+        searchEnabled: 'searchEnabled', 
         currencyCode: 'currencyCode', 
         saveCurrency: 'saveCurrencyBtn', 
         resetCurrency: 'resetCurrencyBtn' 
@@ -422,6 +423,7 @@ this.addHandler(p.resetPostavke, 'click', () => this.handleLogo('reset'));
     );
     
     this.addHandler(p.footerEnabled, 'change', () => this.updateFooterPreview());
+    this.addHandler(p.searchEnabled, 'change', () => this.saveSearchSetting());
   }
 
   /** Dodaje handler za događaj ako element postoji */
@@ -1962,6 +1964,11 @@ this.addHandler(p.resetPostavke, 'click', () => this.handleLogo('reset'));
       if (this.elements.postavke.footerEnabled) 
         this.elements.postavke.footerEnabled.checked = !!postavke.footerEnabled; 
         
+      if (this.elements.postavke.searchEnabled) { 
+        this.elements.postavke.searchEnabled.checked = !!postavke.prikaziPretragu; 
+        if (window.refreshSearchToggle) window.refreshSearchToggle(); 
+      } 
+        
       this.updateFooterPreview(); 
     } catch (error) { 
       Utils.debug.error('Greška učitavanja postavki:', error); 
@@ -2303,6 +2310,25 @@ async removeLogo() {
     });
   }
 
+  /** Odmah čuva prekidač za pretragu artikala (samo to jedno polje, ostale postavke se ne diraju) */
+  async saveSearchSetting() {
+    const cb = this.elements.postavke.searchEnabled;
+    if (!cb) return;
+    const on = cb.checked;
+    try {
+      cb.disabled = true;
+      await FirebaseService.sacuvajWebPostavke({ prikaziPretragu: on });
+      try { Utils.prikaziPoruku(on ? 'Pretraga je uključena' : 'Pretraga je isključena', 'success'); } catch (e) { /* obavijest nije bitna za čuvanje */ }
+    } catch (error) {
+      Utils.debug.error('Greška čuvanja postavke pretrage:', error);
+      cb.checked = !on;
+      try { Utils.prikaziPoruku('Greška čuvanja postavke pretrage', 'error'); } catch (e) { /* ignoriši */ }
+    } finally {
+      cb.disabled = false;
+      if (window.refreshSearchToggle) window.refreshSearchToggle();
+    }
+  }
+
   /** Čuva postavke Footer-a */
   async saveFooterSettings() { 
     try { 
@@ -2425,6 +2451,7 @@ async removeLogo() {
       twitterUrl: el.twitterUrl?.value.trim() || "",
       tiktokUrl: el.tiktokUrl?.value.trim() || "",
       footerEnabled: el.footerEnabled?.checked || false,
+      prikaziPretragu: el.searchEnabled?.checked || false,
       heroTitle: el.heroTitle?.value.trim() || "",
       heroSubtitle: el.heroSubtitle?.value.trim() || "",
       pageTitle: el.pageTitle?.value.trim() || "",

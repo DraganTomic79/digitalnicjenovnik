@@ -189,7 +189,10 @@
       "Sladoled po najboljem domaćem receptu": "Sladoled po najboljem domaćem receptu",
       "2 lit": "2 lit"
     },
-    "allItems": "Svi artikli"
+    "allItems": "Svi artikli",
+    "searchPlaceholder": "Pretraži artikle...",
+    "searchNoResults": "Nema rezultata za",
+    "searchClear": "Obriši pretragu"
   },
   "en": {
     "pageTitle": "Kafic4",
@@ -381,7 +384,10 @@
       "Sladoled po najboljem domaćem receptu": "Ice Cream Made Using the Finest Homemade Recipe",
       "2 lit": "2 liter"
     },
-    "allItems": "All items"
+    "allItems": "All items",
+    "searchPlaceholder": "Search items...",
+    "searchNoResults": "No results for",
+    "searchClear": "Clear search"
   },
   "de": {
     "pageTitle": "Kafic4",
@@ -573,6 +579,9 @@
       "Sladoled po najboljem domaćem receptu": "Eis nach unserem besten hausgemachten Rezept",
       "2 lit": "2 Liter"
     },
-    "allItems": "Alle Artikel"
+    "allItems": "Alle Artikel",
+    "searchPlaceholder": "Artikel suchen...",
+    "searchNoResults": "Keine Ergebnisse für",
+    "searchClear": "Suche löschen"
   }
 }

@@ -9,7 +9,7 @@ class MenuApp {
     this.state = { allMainCategories: [], allCategories: [], allSubcategories: [], allItems: [], isUpdating: false, updateTimeout: null, loadedStates: { glavneKategorije: false, kategorije: false, podkategorije: false, artikli: false } };
     this.currencyCode = '';
     /* Dohvaćanje svih potrebnih DOM elemenata jednim pozivom */
-    this.elements = ['categoryTabs', 'tabContent', 'logoContainer', 'siteLogo', 'heroTitle', 'heroSubtitle', 'siteFooter', 'footerText', 'instagramLink', 'facebookLink', 'youtubeLink', 'twitterLink', 'tiktokLink', 'scrollToTop'].reduce((elements, id) => { elements[id] = document.getElementById(id); return elements; }, {});
+    this.elements = ['categoryTabs', 'tabContent', 'logoContainer', 'siteLogo', 'heroTitle', 'heroSubtitle', 'siteFooter', 'footerText', 'instagramLink', 'facebookLink', 'youtubeLink', 'twitterLink', 'tiktokLink', 'scrollToTop', 'searchBox', 'searchInput', 'searchClear', 'searchResults'].reduce((elements, id) => { elements[id] = document.getElementById(id); return elements; }, {});
     this.translationManager = null;
     this.initializeApp();
   }
@@ -49,6 +49,7 @@ class MenuApp {
   /* Osvježava UI kada se promijene prijevodi */
   refreshWithTranslations() {
     console.log('Refreshing UI with new translations...');
+    this.updateSearchTexts();
     this.createMainTabs();
   }
 
@@ -145,6 +146,8 @@ class MenuApp {
     this.state.sidebarTree = this.buildSidebarTree();
     this.renderSidebar();
     this.state.isUpdating = false;
+    /* Ako je pretraga aktivna (npr. stigla izmjena iz baze), osvježi i rezultate */
+    if (this.searchActive) this.runSearch();
   }
 
   /* ══════ SIDEBAR — gradi stablo kategorija (isti fallback poredak kao stari tab sistem) ══════ */
@@ -275,12 +278,14 @@ class MenuApp {
 
   /* Klik na "Svi artikli" — prikazuje sve kategorije/artikle odjednom, grupisano po nazivu */
   selectAllItems(btnEl) {
+    if (this.searchActive) this.clearSearch();
     this.renderAllItemsGrid();
     this.activateSidebarButton(btnEl);
   }
 
   /* Klik na konkretnu (list) kategoriju — prikazuje samo njene artikle desno */
   selectSidebarLeaf(nodeId, btnEl) {
+    if (this.searchActive) this.clearSearch();
     const node = this.findSidebarNode(this.state.sidebarTree, nodeId);
     if (!node) return;
     const items = this.getItemsForSubcategory(node.itemsOf);
@@ -637,7 +642,7 @@ class MenuApp {
     const translatedNaziv = this.translationManager ? 
       this.translationManager.translateItem(item.naziv) : item.naziv;
     const altText = this.sanitizeHtml(translatedNaziv);
-    const imageId = `img-${item.id || Math.random().toString(36).substr(2, 9)}`;
+    const imageId = `img-${this._imgPrefix || ''}${item.id || Math.random().toString(36).substr(2, 9)}`;
     setTimeout(() => {
       const imgElement = document.getElementById(imageId);
       if (imgElement) {
@@ -1010,6 +1015,7 @@ class MenuApp {
           this.currencyCode = newCurrencyCode; 
           this.scheduleUpdate(); 
         }
+        this.applySearchSetting(!!postavke.prikaziPretragu);
         if (postavke.pageTitle && postavke.pageTitle.trim() !== '') {
           document.title = postavke.pageTitle.trim();
         }
@@ -1021,6 +1027,7 @@ class MenuApp {
         ]);
       } else { 
         this.currencyCode = ''; 
+        this.applySearchSetting(false);
         this.loadHeroContent(null); 
         this.loadFooter(null); 
       }
@@ -1043,7 +1050,148 @@ class MenuApp {
     this.initScrollToTop(); 
     this.initMobileOptimizations(); 
     this.initKeyboardSupport(); 
+    this.initSearch(); 
   }
+
+  /* ===== PRETRAGA ARTIKALA ===== */
+  /* Uključuje se / isključuje iz admin panela (web-postavke.prikaziPretragu) */
+  initSearch() {
+    const { searchInput, searchClear } = this.elements;
+    if (!searchInput || this._searchReady) return;
+    this._searchReady = true;
+    this._searchTimer = null;
+    this.updateSearchTexts();
+    const run = () => { clearTimeout(this._searchTimer); this.runSearch(); };
+    searchInput.addEventListener('input', () => {
+      this.toggleSearchClear();
+      clearTimeout(this._searchTimer);
+      /* Mali odmak da se ne iscrtava pri svakom slovu na sporijim telefonima */
+      this._searchTimer = setTimeout(() => this.runSearch(), 120);
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); run(); searchInput.blur(); }   /* sakriva tastaturu na mobitelu */
+      if (e.key === 'Escape') { e.preventDefault(); this.clearSearch(); }
+    });
+    if (searchClear) searchClear.addEventListener('click', () => { this.clearSearch(); searchInput.focus(); });
+  }
+
+  /* Placeholder i dugme "obriši" u aktivnom jeziku */
+  updateSearchTexts() {
+    const { searchInput, searchClear } = this.elements;
+    const tm = this.translationManager;
+    if (searchInput) {
+      const ph = tm ? tm.t('searchPlaceholder', 'Pretraži artikle...') : 'Pretraži artikle...';
+      searchInput.placeholder = ph;
+      searchInput.setAttribute('aria-label', ph);
+    }
+    if (searchClear) {
+      const c = tm ? tm.t('searchClear', 'Obriši pretragu') : 'Obriši pretragu';
+      searchClear.setAttribute('aria-label', c);
+    }
+  }
+
+  /* Prikazuje ili sakriva polje za pretragu prema postavci iz admin panela */
+  applySearchSetting(enabled) {
+    this.searchEnabled = !!enabled;
+    const { searchBox } = this.elements;
+    if (searchBox) searchBox.style.display = this.searchEnabled ? '' : 'none';
+    if (!this.searchEnabled) this.clearSearch();
+  }
+
+  toggleSearchClear() {
+    const { searchInput, searchClear } = this.elements;
+    if (searchClear) searchClear.style.display = searchInput && searchInput.value ? 'flex' : 'none';
+  }
+
+  /* Briše tekst i vraća uobičajeni prikaz menija */
+  clearSearch() {
+    const { searchInput } = this.elements;
+    if (searchInput) searchInput.value = '';
+    this.toggleSearchClear();
+    clearTimeout(this._searchTimer);
+    this.runSearch();
+  }
+
+  /* Tekst bez velikih slova i kvačica (č ć š ž đ), da "cokolada" nađe "Čokolada" */
+  normalizeSearch(text) {
+    return (text == null ? '' : String(text))
+      .toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  /* Riječi iz upita; kod dužih riječi se odbija zadnje slovo (kafa → kaf pronalazi i kafe) */
+  searchTokens(query) {
+    return this.normalizeSearch(query).split(' ').filter(Boolean).map(t => t.length > 3 ? t.slice(0, -1) : t);
+  }
+
+  /* Pokreće pretragu za trenutni tekst; prazan tekst vraća običan prikaz */
+  runSearch() {
+    const { searchInput, searchResults, tabContent } = this.elements;
+    if (!searchResults) return;
+    const q = this.searchEnabled && searchInput ? searchInput.value : '';
+    const tokens = this.searchTokens(q);
+    const active = tokens.length > 0;
+    this.searchActive = active;
+    document.body.classList.toggle('searching', active);
+    if (tabContent) tabContent.style.display = active ? 'none' : '';
+    searchResults.style.display = active ? '' : 'none';
+    if (!active) { searchResults.innerHTML = ''; return; }
+    this.renderSearchResults(q.trim(), tokens);
+  }
+
+  /* Skuplja podkategorije koje imaju artikle koji odgovaraju upitu */
+  collectSearchGroups(tokens) {
+    const st = this.state, tm = this.translationManager;
+    const tc = (n) => (tm && n) ? tm.translateCategory(n) : n;
+    const ti = (n) => (tm && n) ? tm.translateItem(n) : n;
+    const td = (n) => (tm && n) ? tm.translateDescription(n) : n;
+    const groups = [];
+    const addGroup = (podkat, kat, glavna) => {
+      const items = this.getItemsForSubcategory(podkat.naziv);
+      if (!items.length) return;
+      const ctx = this.normalizeSearch([podkat.naziv, tc(podkat.naziv), kat && kat.naziv, kat && tc(kat.naziv), glavna && glavna.naziv, glavna && tc(glavna.naziv)].filter(Boolean).join(' '));
+      const hits = items.filter(it => {
+        const hay = ctx + ' ' + this.normalizeSearch([it.naziv, ti(it.naziv), it.opis, td(it.opis), it.opis2, td(it.opis2)].filter(Boolean).join(' '));
+        return tokens.every(t => hay.includes(t));
+      });
+      if (hits.length) groups.push({ podkat, kat, glavna, items: hits });
+    };
+    if (st.allMainCategories.length > 0) {
+      st.allMainCategories.forEach(g => this.getSubcategoriesForMain(g.id).forEach(k =>
+        this.getSubcategoriesForCategory(k.id).forEach(p => addGroup(p, k, g))));
+    } else {
+      const subs = st.allSubcategories.filter(p => this.getItemsForSubcategory(p.naziv).length > 0);
+      if (subs.length) subs.forEach(p => addGroup(p, st.allCategories.find(k => k.id === p.kategorijaId) || null, null));
+      else st.allCategories.forEach(k => addGroup(k, null, null));
+    }
+    return groups;
+  }
+
+  /* Iscrtava rezultate pretrage, grupisane po kategoriji, istim karticama kao i meni */
+  renderSearchResults(query, tokens) {
+    const { searchResults } = this.elements;
+    const tm = this.translationManager;
+    const tc = (n) => (tm && n) ? tm.translateCategory(n) : n;
+    const groups = this.collectSearchGroups(tokens);
+    if (!groups.length) {
+      const label = tm ? tm.t('searchNoResults', 'Nema rezultata za') : 'Nema rezultata za';
+      searchResults.innerHTML = `<div class="search-empty"><i class="fas fa-search"></i><p>${this.sanitizeHtml(label)} „${this.sanitizeHtml(query)}“</p></div>`;
+      return;
+    }
+    this._imgPrefix = 's-';   /* da se ID slika ne sudara sa slikama iz sakrivenog menija */
+    const html = groups.map(({ podkat, kat, glavna, items }) => {
+      const iconVal = podkat.ikona || podkat.ikonaKategorije;
+      const icon = iconVal && iconVal.startsWith('http')
+        ? `<img src="${this.sanitizeHtml(iconVal)}" alt="" />`
+        : `<i class="fas ${(iconVal && iconVal.startsWith('fa-')) ? iconVal : 'fa-tag'}"></i>`;
+      const path = [glavna && tc(glavna.naziv), kat && kat.id !== podkat.id && tc(kat.naziv)].filter(Boolean).join(' › ');
+      const age = (this.isAlcoholicSubcategory(podkat) || (kat && kat.id !== podkat.id && this.isAlcoholicCategory(kat))) ? '<span class="age-restrictor">18+</span>' : '';
+      return `<section class="search-group"><div class="search-group-head"><span class="sg-icon">${icon}</span><div class="sg-titles">${path ? `<span class="sg-path">${this.sanitizeHtml(path)}</span>` : ''}<span class="sg-name">${this.sanitizeHtml(tc(podkat.naziv))}</span></div>${age}<span class="sg-count">${items.length}</span></div><div class="items-container">${this.createItemsHTML(items)}</div></section>`;
+    }).join('');
+    this._imgPrefix = '';
+    searchResults.innerHTML = html;
+  }
+
 
   /* Inicijalizira scroll-to-top funkcionalnost */
   initScrollToTop() {
