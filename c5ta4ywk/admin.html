@@ -6,7 +6,7 @@
   <title>Admin Panel - Upravljanje Menijem</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="admin-styles.css?v=20261103b">
+  <link rel="stylesheet" href="admin-styles.css?v=20261211a">
   <style>
     .size-recommendation { background: #e7f3ff; padding: 8px 12px; border-radius: 6px; border-left: 3px solid #17a2b8; font-size: 0.8rem; line-height: 1.4; margin-top: 8px; }
     .size-recommendation strong { color: #0c5460; }
@@ -285,7 +285,7 @@
       <div class="sidebar-tools">
         <a href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i><span id="toolPogledajSajt">Pogledaj sajt</span></a>
         <a href="firebase-export-tool.html" target="_blank"><i class="fas fa-download"></i><span id="toolExportArtikala">Export Artikala</span></a>
-        <a href="#" onclick="otvoriKatalogModal();return false;"><i class="fas fa-book-open"></i><span id="toolKatalogPica">Katalog Pića</span></a>
+        <a href="#" onclick="otвориKatalogModal();return false;"><i class="fas fa-book-open"></i><span id="toolKatalogPica">Katalog Pića</span></a>
         <a href="#" onclick="otvoriSimpleCjenovnikModal();return false;"><i class="fas fa-receipt"></i><span id="toolSimpleCjenovnik">Simple Cjenovnik</span></a>
       </div>
 
@@ -307,7 +307,7 @@
           <p style="margin:-6px 0 16px;color:#888;font-size:.82rem;font-weight:600;">
             <i class="fas fa-globe" style="color:#C6A664;margin-right:5px;"></i><span id="lblKodSajta">Kod sajta:</span> <b style="color:#333">c5ta4ywk</b>
             &nbsp;&nbsp;·&nbsp;&nbsp;
-            <i class="fas fa-signature" style="color:#C6A664;margin-right:5px;"></i><span id="lblNazivKafica" data-i18n="nameColon">Naziv:</span> <b id="valNazivKafica" style="color:#333">–</b>
+            <i class="fas fa-signature" style="color:#C6A664;margin-right:5px;"></i><span id="lblNazivKafica">Naziv:</span> <b id="valNazivKafica" style="color:#333">–</b>
           </p>
           <div class="dashboard-grid">
             <div class="dash-card"><div class="dc-icon"><i class="fas fa-layer-group"></i></div><div><div class="dc-num" id="statGlavneKategorije">–</div><div class="dc-lbl" id="lblGlavneKategorije">Glavne kategorije</div></div></div>
@@ -334,9 +334,9 @@
             <div class="form-group">
               <label for="ikonaGlavneKategorije"><i class="fas fa-image"></i> Ikona</label>
               <input type="file" class="form-control" id="ikonaGlavneKategorije" accept="image/*">
-              <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 64x64px | Format: PNG, JPG | Slika se automatski smanjuje pri uploadu</div>
+              <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 64x64px | Format: PNG, JPG | Max: 2MB</div>
               <input type="hidden" id="ikonaGlavneKategorijeExisting">
-              <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openIconPicker('glavnaKategorija')"><i class="fas fa-icons"></i> <span data-i18n="chooseExistingIcon">Izaberi postojeću ikonu</span></button>
+              <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openIconPicker('glavnaKategorija')"><i class="fas fa-icons"></i> Izaberi postojeću ikonu</button>
             </div>
             <div class="form-group">
               <label>Pregled ikone:</label>
@@ -345,23 +345,23 @@
             <div class="form-group">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="specijalnaPonudaGlavnaKategorija" style="width:auto;height:18px;">
-                <span data-i18n="specialOffer">⭐ Specijalna ponuda</span>
+                <span>⭐ Specijalna ponuda</span>
               </label>
             </div>
             <div class="form-group">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="sadrziAlkoholGlavnaKategorija" style="width:auto;height:18px;">
-                <span data-i18n="containsAlcohol">🔞 Sadrži alkohol/cigarete (18+)</span>
+                <span>🔞 Sadrži alkohol/cigarete (18+)</span>
               </label>
             </div>
             <div class="form-group" style="background:rgba(198,166,100,.08);border-radius:8px;padding:10px 12px;">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;margin-bottom:6px;">
                 <input type="checkbox" id="primijeniAlkoholGlavnaKategorija" style="width:auto;height:18px;">
-                <span style="font-size:.85rem;" data-i18n="applyAlcoholAll">↳ Primijeni "Sadrži alkohol" i na SVE kategorije/podkategorije ispod ove</span>
+                <span style="font-size:.85rem;">↳ Primijeni "Sadrži alkohol" i na SVE kategorije/podkategorije ispod ove</span>
               </label>
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="primijeniPromoGlavnaKategorija" style="width:auto;height:18px;">
-                <span style="font-size:.85rem;" data-i18n="applyPromoAll">↳ Primijeni "Specijalna ponuda" i na SVE kategorije/podkategorije ispod ove</span>
+                <span style="font-size:.85rem;">↳ Primijeni "Specijalna ponuda" i na SVE kategorije/podkategorije ispod ove</span>
               </label>
             </div>
             <div class="form-actions">
@@ -396,9 +396,9 @@
             <div class="form-group">
               <label for="ikonaKategorije"><i class="fas fa-image"></i> Ikona</label>
               <input type="file" class="form-control" id="ikonaKategorije" accept="image/*">
-              <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 64x64px | Format: PNG, JPG | Slika se automatski smanjuje pri uploadu</div>
+              <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 64x64px | Format: PNG, JPG | Max: 2MB</div>
               <input type="hidden" id="ikonaKategorijeExisting">
-              <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openIconPicker('kategorija')"><i class="fas fa-icons"></i> <span data-i18n="chooseExistingIcon">Izaberi postojeću ikonu</span></button>
+              <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openIconPicker('kategorija')"><i class="fas fa-icons"></i> Izaberi postojeću ikonu</button>
             </div>
             <div class="form-group">
               <label>Pregled ikone:</label>
@@ -407,23 +407,23 @@
             <div class="form-group">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="specijalnaPonudaKategorija" style="width:auto;height:18px;">
-                <span data-i18n="specialOffer">⭐ Specijalna ponuda</span>
+                <span>⭐ Specijalna ponuda</span>
               </label>
             </div>
             <div class="form-group">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="sadrziAlkoholKategorija" style="width:auto;height:18px;">
-                <span data-i18n="containsAlcohol">🔞 Sadrži alkohol/cigarete (18+)</span>
+                <span>🔞 Sadrži alkohol/cigarete (18+)</span>
               </label>
             </div>
             <div class="form-group" style="background:rgba(198,166,100,.08);border-radius:8px;padding:10px 12px;">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;margin-bottom:6px;">
                 <input type="checkbox" id="primijeniAlkoholKategorija" style="width:auto;height:18px;">
-                <span style="font-size:.85rem;" data-i18n="applyAlcoholSub">↳ Primijeni "Sadrži alkohol" i na SVE podkategorije ispod ove</span>
+                <span style="font-size:.85rem;">↳ Primijeni "Sadrži alkohol" i na SVE podkategorije ispod ove</span>
               </label>
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="primijeniPromoKategorija" style="width:auto;height:18px;">
-                <span style="font-size:.85rem;" data-i18n="applyPromoSub">↳ Primijeni "Specijalna ponuda" i na SVE podkategorije ispod ove</span>
+                <span style="font-size:.85rem;">↳ Primijeni "Specijalna ponuda" i na SVE podkategorije ispod ove</span>
               </label>
             </div>
             <div class="form-actions">
@@ -458,9 +458,9 @@
             <div class="form-group">
               <label for="ikonaPodkategorije"><i class="fas fa-image"></i> Ikona</label>
               <input type="file" class="form-control" id="ikonaPodkategorije" accept="image/*">
-              <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 64x64px | Format: PNG, JPG | Slika se automatski smanjuje pri uploadu</div>
+              <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 64x64px | Format: PNG, JPG | Max: 2MB</div>
               <input type="hidden" id="ikonaPodkategorijeExisting">
-              <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openIconPicker('podkategorija')"><i class="fas fa-icons"></i> <span data-i18n="chooseExistingIcon">Izaberi postojeću ikonu</span></button>
+              <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openIconPicker('podkategorija')"><i class="fas fa-icons"></i> Izaberi postojeću ikonu</button>
             </div>
             <div class="form-group">
               <label>Pregled ikone:</label>
@@ -469,13 +469,13 @@
             <div class="form-group">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="specijalnaPonudaPodkategorija" style="width:auto;height:18px;">
-                <span data-i18n="specialOffer">⭐ Specijalna ponuda</span>
+                <span>⭐ Specijalna ponuda</span>
               </label>
             </div>
             <div class="form-group">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
                 <input type="checkbox" id="sadrziAlkoholPodkategorija" style="width:auto;height:18px;">
-                <span data-i18n="containsAlcohol">🔞 Sadrži alkohol/cigarete (18+)</span>
+                <span>🔞 Sadrži alkohol/cigarete (18+)</span>
               </label>
             </div>
             <div class="form-actions">
@@ -532,12 +532,12 @@
                 <div class="form-group">
                   <label for="slikaArtikla"><i class="fas fa-image"></i> Slika</label>
                   <input type="file" class="form-control" id="slikaArtikla" accept="image/*">
-                  <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 300x300px | Format: PNG, JPG | Slika se automatski smanjuje pri uploadu</div>
+                  <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 300x300px | Format: PNG, JPG | Max: 3MB</div>
                 </div>
                 <div class="form-group">
-                  <label for="slikaArtiklaUrl"><i class="fas fa-link"></i> <span data-i18n="orPasteImageLink">ILI nalijepi postojeći link slike</span> <small class="text-muted" data-i18n="orPasteImageLinkHint">(ako je ista slika već negdje uploadovana — štedi prostor)</small></label>
-                  <input type="text" class="form-control" id="slikaArtiklaUrl" placeholder="https://...">
-                  <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openArtikalImagePicker()"><i class="fas fa-images"></i> <span data-i18n="chooseFromGallery">Izaberi iz galerije postojećih slika</span></button>
+                  <label for="slikaArtiklaUrl"><i class="fas fa-link"></i> ILI nalijepi postojeći link slike <small class="text-muted">(ako je ista slika već negdje uploadovana — štedi prostor na ImgBB)</small></label>
+                  <input type="text" class="form-control" id="slikaArtiklaUrl" placeholder="https://i.ibb.co/...">
+                  <button type="button" class="btn btn-sm" style="margin-top:8px;background:#2a2a3e;color:#C6A664;border:1.5px solid #C6A664;" onclick="window.adminController && window.adminController.openArtikalImagePicker()"><i class="fas fa-images"></i> Izaberi iz galerije postojećih slika</button>
                 </div>
               </div>
             </div>
@@ -552,8 +552,8 @@
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
               <h4 style="margin:0"><i class="fas fa-list"></i> Lista Artikala</h4>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" onclick="window.adminController && window.adminController.sakrijSveArtikle()" class="btn btn-sm" style="background:#2a2a3e;color:#f87171;border:1.5px solid #f87171;font-weight:700"><i class="fas fa-eye-slash"></i> <span data-i18n="hideAllItems">Sakrij sve artikle</span></button>
-                <button type="button" onclick="window.adminController && window.adminController.objaviSveArtikle()" class="btn btn-sm" style="background:#2a2a3e;color:#4ade80;border:1.5px solid #4ade80;font-weight:700"><i class="fas fa-eye"></i> <span data-i18n="publishAllItems">Objavi sve artikle</span></button>
+                <button type="button" onclick="window.adminController && window.adminController.sakrijSveArtikle()" class="btn btn-sm" style="background:#2a2a3e;color:#f87171;border:1.5px solid #f87171;font-weight:700"><i class="fas fa-eye-slash"></i> Sakrij sve artikle</button>
+                <button type="button" onclick="window.adminController && window.adminController.objaviSveArtikle()" class="btn btn-sm" style="background:#2a2a3e;color:#4ade80;border:1.5px solid #4ade80;font-weight:700"><i class="fas fa-eye"></i> Objavi sve artikle</button>
               </div>
             </div>
             <div id="listaArtikala" class="list-container" style="max-height: 500px;"></div>
@@ -574,7 +574,7 @@
               <h4><i class="fas fa-image"></i> Logo</h4>
               <div class="form-group">
                 <input type="file" class="form-control" id="logoInput" accept="image/*">
-                <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 300x120px (horizontalni format) | Format: PNG, JPG | Slika se automatski smanjuje pri uploadu</div>
+                <div class="size-recommendation"><i class="fas fa-info-circle" style="color: #17a2b8;"></i> <strong>Preporučena veličina:</strong> 300x120px (horizontalni format) | Format: PNG, JPG | max: 3MB</div>
               </div>
               <div id="logoPreview" class="logo-preview"><p>Logo trenutno nije postavljen</p></div>
               <div class="form-actions">
@@ -601,8 +601,8 @@
             <div class="form-section">
               <h4 id="siteNameHeader"><i class="fas fa-signature"></i> Naziv Kafića</h4>
               <div class="form-group">
-                <label for="pageTitle"><span data-i18n="name">Naziv</span> <small class="text-muted" id="siteNameHint">(prikazuje se u Dashboard-u i kao naslov stranice u browseru)</small></label>
-                <input type="text" class="form-control" id="pageTitle" placeholder="npr. Casa Loca Borik" data-i18n-ph="placeholderSiteName">
+                <label for="pageTitle">Naziv <small class="text-muted" id="siteNameHint">(prikazuje se u Dashboard-u i kao naslov stranice u browseru)</small></label>
+                <input type="text" class="form-control" id="pageTitle" placeholder="npr. Casa Loca Borik">
               </div>
               <div class="form-actions">
                 <button type="button" class="btn btn-primary" id="sacuvajNazivBtn"><i class="fas fa-save"></i> Sačuvaj</button>
@@ -610,45 +610,21 @@
               </div>
             </div>
 
-            <!-- IZGLED SAJTA (boja i font) -->
+            <!-- PRETRAGA ARTIKALA (javni cjenovnik) -->
             <div class="form-section">
-              <h4><i class="fas fa-palette"></i> <span data-i18n="siteAppearance">Izgled Sajta</span></h4>
+              <h4 id="searchSectionHeader"><i class="fas fa-search"></i> Pretraga artikala</h4>
               <div class="form-group">
-                <label for="brandColor"><span data-i18n="mainColor">Glavna boja</span> <small class="text-muted" data-i18n="mainColorHint">(zamjenjuje zlatnu boju svuda na sajtu — 18+ upozorenje ostaje uvijek crveno)</small></label>
-                <div style="display:flex;align-items:center;gap:12px;">
-                  <input type="color" id="brandColor" value="#C6A664" style="width:60px;height:42px;padding:2px;border-radius:8px;border:1.5px solid rgba(198,166,100,.4);cursor:pointer;background:transparent;">
-                  <input type="text" class="form-control" id="brandColorHex" placeholder="#C6A664" style="max-width:130px;" maxlength="7">
+                <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:#f0f4ff;border-radius:10px;border:2px solid #d0d8f0;">
+                  <label class="toggle-switch" style="position:relative;display:inline-block;width:52px;height:28px;flex-shrink:0;margin:0">
+                    <input type="checkbox" id="searchEnabled" style="opacity:0;width:0;height:0;position:absolute">
+                    <span style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:28px;transition:.3s;" id="searchToggleTrack"></span>
+                    <span style="position:absolute;content:'';height:20px;width:20px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.3s;box-shadow:0 2px 4px rgba(0,0,0,.3);" id="searchToggleThumb"></span>
+                  </label>
+                  <div>
+                    <div style="font-weight:700;font-size:.95rem;color:#333" id="searchToggleLabel">Pretraga je ISKLJUČENA</div>
+                    <div style="font-size:.78rem;color:#888" id="searchToggleHint">Uključi da gosti na cjenovniku vide polje za pretragu artikala (čuva se odmah)</div>
+                  </div>
                 </div>
-              </div>
-              <div class="form-group">
-                <label for="brandFont">Font <small class="text-muted" data-i18n="fontHint">(mijenja font na cijelom sajtu)</small></label>
-                <select class="form-control" id="brandFont">
-                  <option value="" data-i18n="fontDefault">Podrazumijevani (Segoe UI)</option>
-                  <option value="Poppins">Poppins</option>
-                  <option value="Montserrat">Montserrat</option>
-                  <option value="Playfair Display" data-i18n="fontPlayfair">Playfair Display (elegantan)</option>
-                  <option value="Lato">Lato</option>
-                  <option value="Roboto">Roboto</option>
-                  <option value="Raleway">Raleway</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="backgroundMode"><span data-i18n="background">Pozadina</span> <small class="text-muted" data-i18n="backgroundHint">(tekst se automatski prilagođava da ostane čitljiv)</small></label>
-                <select class="form-control" id="backgroundMode">
-                  <option value="dark" data-i18n="bgDark">Tamna (trenutno)</option>
-                  <option value="light" data-i18n="bgLight">Svijetla</option>
-                </select>
-              </div>
-              <div class="form-group" id="backgroundColorGroup">
-                <label for="backgroundColor" data-i18n="backgroundShade">Nijansa pozadine</label>
-                <div style="display:flex;align-items:center;gap:12px;">
-                  <input type="color" id="backgroundColor" value="#1C1C1C" style="width:60px;height:42px;padding:2px;border-radius:8px;border:1.5px solid rgba(198,166,100,.4);cursor:pointer;background:transparent;">
-                  <input type="text" class="form-control" id="backgroundColorHex" placeholder="#1C1C1C" style="max-width:130px;" maxlength="7">
-                </div>
-              </div>
-              <div class="form-actions">
-                <button type="button" class="btn btn-primary" id="sacuvajIzgledBtn"><i class="fas fa-save"></i> <span data-i18n="save">Sačuvaj</span></button>
-                <button type="button" class="btn btn-secondary" id="resetIzgledBtn"><i class="fas fa-eraser"></i> <span data-i18n="resetToDefault">Vrati na podrazumijevano</span></button>
               </div>
             </div>
 
@@ -752,8 +728,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Include Translation Manager -->
-  <script src="translation-manager.js?v=20261103b"></script>
-  <script type="module" src="js/admin-controller.js?v=20261103b"></script>
+  <script src="translation-manager.js?v=20261211a"></script>
+  <script type="module" src="js/admin-controller.js?v=20261211a"></script>
 <script>
 // Hamburger meni (fioka sa strane) — samo na mobilnom
 (function () {
@@ -812,7 +788,32 @@
 })();
 </script>
 <script>
-function otvoriKatalogModal() {
+// Pretraga: izgled prekidača (čuvanje radi AdminController)
+(function() {
+  function initSearchToggle() {
+    const cb = document.getElementById('searchEnabled');
+    const track = document.getElementById('searchToggleTrack');
+    const thumb = document.getElementById('searchToggleThumb');
+    const lbl = document.getElementById('searchToggleLabel');
+    if (!cb || !track || !thumb || !lbl) return;
+    function update() {
+      const on = cb.checked;
+      track.style.background = on ? '#4CAF50' : '#ccc';
+      thumb.style.transform = on ? 'translateX(24px)' : 'translateX(0)';
+      const tm = window.translationManager;
+      lbl.textContent = tm ? tm.t(on ? 'searchOn' : 'searchOff') : (on ? 'Pretraga je UKLJUČENA ✓' : 'Pretraga je ISKLJUČENA');
+      lbl.style.color = on ? '#2e7d32' : '#333';
+    }
+    cb.addEventListener('change', update);
+    window.refreshSearchToggle = update;
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSearchToggle);
+  else initSearchToggle();
+})();
+</script>
+<script>
+function otвориKatalogModal() {
   var old = document.getElementById('katalogModalBody');
   if (old) old.remove();
   var m = document.createElement('div');
@@ -907,14 +908,14 @@ function otvoriSimpleCjenovnikModal() {
 <div id="iconPickerModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:5000;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto;">
   <div style="background:#1a1a1a;border:1px solid rgba(198,166,100,.3);border-radius:16px;max-width:640px;width:100%;padding:24px;">
     <h2 style="font-family:'Playfair Display',serif;color:#C6A664;font-size:1.15rem;margin-bottom:16px;display:flex;align-items:center;gap:9px;"><i class="fas fa-icons"></i> <span id="iconPickerTitle">Izaberi postojeću ikonu</span></h2>
-    <input type="text" id="iconPickerSearch" class="form-control" placeholder="Pretraži po nazivu..." data-i18n-ph="placeholderSearchByName">
+    <input type="text" id="iconPickerSearch" class="form-control" placeholder="Pretraži po nazivu...">
     <div id="iconPickerStatus" style="color:#8f887a;font-size:.8rem;margin-top:8px;">Učitavanje...</div>
     <div id="iconPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;max-height:420px;overflow-y:auto;margin-top:12px;"></div>
     <div style="display:flex;justify-content:flex-end;margin-top:18px;">
-      <button type="button" class="btn btn-secondary" onclick="window.adminController && window.adminController.closeIconPicker()" data-i18n="close">Zatvori</button>
+      <button type="button" class="btn btn-secondary" onclick="window.adminController && window.adminController.closeIconPicker()">Zatvori</button>
     </div>
   </div>
 </div>
 </body>
 </html>
-</html>
+</html>

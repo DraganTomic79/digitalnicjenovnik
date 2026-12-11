@@ -102,6 +102,7 @@ class TranslationManager {
     this.applyTranslations();
 
     // Osvježi tekst na Footer prekidaču (generiše se posebnim skriptom, van applyTranslations mape)
+    if (typeof window.refreshSearchToggle === 'function') window.refreshSearchToggle();
     if (typeof window.refreshFooterToggleLabel === 'function') {
       window.refreshFooterToggleLabel();
     }
@@ -205,6 +206,8 @@ class TranslationManager {
       { selector: '#sacuvajHeroBtn', textKey: 'save' },
       { selector: '#resetHeroBtn', textKey: 'reset' },
       { selector: '#siteNameHeader', textKey: 'siteNameHeader', keepIcon: true },
+      { selector: '#searchSectionHeader', textKey: 'searchSectionHeader', keepIcon: true },
+      { selector: '#searchToggleHint', textKey: 'searchToggleHint' },
       { selector: '#siteNameHint', textKey: 'siteNameHint' },
       { selector: '#sacuvajNazivBtn', textKey: 'save', keepIcon: true },
       { selector: '#resetNazivBtn', textKey: 'reset', keepIcon: true },
@@ -242,7 +245,6 @@ class TranslationManager {
     this.updatePlaceholders();
     this.updateDropdownOptions();
     this.updateSpecialElements();
-    this.applyDataI18n();
 
     console.log(`Prevodi primenjeni za jezik: ${this.currentLanguage}`);
   }
@@ -462,31 +464,23 @@ class TranslationManager {
   // Ažuriraj size recommendation tekstove
   updateSizeRecommendations() {
     const sizeRecommendations = document.querySelectorAll('.size-recommendation');
-
+    
     sizeRecommendations.forEach(element => {
-      // Original (srpski) tekst se pamti pri prvom pozivu, pa se prevod uvijek gradi iz njega
-      if (!element.dataset.orig) element.dataset.orig = element.innerHTML;
-      let currentText = element.dataset.orig;
-
-      currentText = currentText.replace(/<strong>[^<]*<\/strong>/i, `<strong>${this.t('recommendedSize')}:</strong>`);
-      currentText = currentText.replace(/Format:/g, `${this.t('formats')}:`);
-      currentText = currentText.replace(/Max:/g, `${this.t('maxSize')}:`);
-      currentText = currentText.replace('Slika se automatski smanjuje pri uploadu', this.t('autoResizeNote'));
-      currentText = currentText.replace('(horizontalni format)', this.t('horizontalFormat'));
-
+      let currentText = element.innerHTML;
+      
+      // Zameni "Preporučena veličina" tekst
+      currentText = currentText.replace(
+        /<strong>.*?(veličina|size|Größe).*?<\/strong>/i,
+        `<strong>${this.t('recommendedSize')}:</strong>`
+      );
+      
+      // Zameni "Format" tekst
+      currentText = currentText.replace(/(Format|Formats|Formate):/gi, `${this.t('formats')}:`);
+      
+      // Zameni "Max" tekst  
+      currentText = currentText.replace(/(Max|Maximum):/gi, `${this.t('maxSize')}:`);
+      
       element.innerHTML = currentText;
-    });
-  }
-
-  // Generički prevod: elementi sa data-i18n (tekst) i data-i18n-ph (placeholder)
-  applyDataI18n() {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const v = this.translations[this.currentLanguage]?.[el.getAttribute('data-i18n')];
-      if (v) el.textContent = v;
-    });
-    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-      const v = this.translations[this.currentLanguage]?.[el.getAttribute('data-i18n-ph')];
-      if (v) el.placeholder = v;
     });
   }
 

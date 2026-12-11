@@ -157,8 +157,7 @@
       "Sanpelegrino Nar-Narandža": "Sanpelegrino Nar-Narandža",
       "Sanpelegrino Limun-Menta": "Sanpelegrino Limun-Menta",
       "Paulaner Weissbier Pšenično pivo": "Paulaner Weissbier Pšenično pivo",
-      "Sladoled Jagoda": "Sladoled Jagoda",
-      "Nes cafe classic": "Nes cafe classic"
+      "Sladoled Jagoda": "Sladoled Jagoda"
     },
     "descriptions": {
       "lit": "lit",
@@ -188,9 +187,11 @@
       "Bez glutena i laktoze": "Bez glutena i laktoze",
       "Prirodni sastojci, bez konzervansa": "Prirodni sastojci, bez konzervansa",
       "Sladoled po najboljem domaćem receptu": "Sladoled po najboljem domaćem receptu",
-      "2 lit": "2 lit",
-      "Jedna od najkvalitetnijih nes kafa": "Jedna od najkvalitetnijih nes kafa"
-    }
+      "2 lit": "2 lit"
+    },
+    "searchPlaceholder": "Pretraži artikle...",
+    "searchNoResults": "Nema rezultata za",
+    "searchClear": "Obriši pretragu"
   },
   "en": {
     "pageTitle": "Kafic3",
@@ -350,8 +351,7 @@
       "Sanpelegrino Nar-Narandža": "Sanpelegrino Pomegranate-Orange",
       "Sanpelegrino Limun-Menta": "Sanpelegrino Lemon-Mint",
       "Paulaner Weissbier Pšenično pivo": "Paulaner Weissbier Wheat beer",
-      "Sladoled Jagoda": "Strawberry Ice Cream",
-      "Nes cafe classic": "Nescafé Classic"
+      "Sladoled Jagoda": "Strawberry Ice Cream"
     },
     "descriptions": {
       "lit": "liter",
@@ -381,9 +381,11 @@
       "Bez glutena i laktoze": "Gluten-free and lactose-free",
       "Prirodni sastojci, bez konzervansa": "Natural ingredients, no preservatives",
       "Sladoled po najboljem domaćem receptu": "Ice Cream Made Using the Finest Homemade Recipe",
-      "2 lit": "2 liter",
-      "Jedna od najkvalitetnijih nes kafa": "One of the finest Nescafé coffees"
-    }
+      "2 lit": "2 liter"
+    },
+    "searchPlaceholder": "Search items...",
+    "searchNoResults": "No results for",
+    "searchClear": "Clear search"
   },
   "de": {
     "pageTitle": "Kafic3",
@@ -543,8 +545,7 @@
       "Sanpelegrino Nar-Narandža": "Sanpelegrino Granatapfel-Orange",
       "Sanpelegrino Limun-Menta": "Sanpelegrino Zitrone-Minze",
       "Paulaner Weissbier Pšenično pivo": "Paulaner Weissbier",
-      "Sladoled Jagoda": "Erdbeereis",
-      "Nes cafe classic": "Nescafé Classic"
+      "Sladoled Jagoda": "Erdbeereis"
     },
     "descriptions": {
       "lit": "Liter",
@@ -574,8 +575,10 @@
       "Bez glutena i laktoze": "Gluten- und laktosefrei",
       "Prirodni sastojci, bez konzervansa": "Natürliche Zutaten, ohne Konservierungsstoffe",
       "Sladoled po najboljem domaćem receptu": "Eis nach unserem besten hausgemachten Rezept",
-      "2 lit": "2 Liter",
-      "Jedna od najkvalitetnijih nes kafa": "Einer der hochwertigsten Nescafé-Kaffees"
-    }
+      "2 lit": "2 Liter"
+    },
+    "searchPlaceholder": "Artikel suchen...",
+    "searchNoResults": "Keine Ergebnisse für",
+    "searchClear": "Suche löschen"
   }
 }
