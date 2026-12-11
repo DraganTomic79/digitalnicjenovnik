@@ -6,7 +6,7 @@
   <title>Admin Panel - Upravljanje Menijem</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="admin-styles.css?v=20261030a">
+  <link rel="stylesheet" href="admin-styles.css?v=20261211a">
   <style>
     .size-recommendation { background: #e7f3ff; padding: 8px 12px; border-radius: 6px; border-left: 3px solid #17a2b8; font-size: 0.8rem; line-height: 1.4; margin-top: 8px; }
     .size-recommendation strong { color: #0c5460; }
@@ -610,6 +610,24 @@
               </div>
             </div>
 
+            <!-- PRETRAGA ARTIKALA (javni cjenovnik) -->
+            <div class="form-section">
+              <h4 id="searchSectionHeader"><i class="fas fa-search"></i> Pretraga artikala</h4>
+              <div class="form-group">
+                <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:#f0f4ff;border-radius:10px;border:2px solid #d0d8f0;">
+                  <label class="toggle-switch" style="position:relative;display:inline-block;width:52px;height:28px;flex-shrink:0;margin:0">
+                    <input type="checkbox" id="searchEnabled" style="opacity:0;width:0;height:0;position:absolute">
+                    <span style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:28px;transition:.3s;" id="searchToggleTrack"></span>
+                    <span style="position:absolute;content:'';height:20px;width:20px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.3s;box-shadow:0 2px 4px rgba(0,0,0,.3);" id="searchToggleThumb"></span>
+                  </label>
+                  <div>
+                    <div style="font-weight:700;font-size:.95rem;color:#333" id="searchToggleLabel">Pretraga je ISKLJUČENA</div>
+                    <div style="font-size:.78rem;color:#888" id="searchToggleHint">Uključi da gosti na cjenovniku vide polje za pretragu artikala (čuva se odmah)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- HERO -->
             <div class="form-section">
               <h4><i class="fas fa-home"></i> Hero Sekcija</h4>
@@ -710,8 +728,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Include Translation Manager -->
-  <script src="translation-manager.js?v=20261030a"></script>
-  <script type="module" src="js/admin-controller.js?v=20261030a"></script>
+  <script src="translation-manager.js?v=20261211a"></script>
+  <script type="module" src="js/admin-controller.js?v=20261211a"></script>
 <script>
 // Hamburger meni (fioka sa strane) — samo na mobilnom
 (function () {
@@ -767,6 +785,31 @@
     document.addEventListener('DOMContentLoaded', initToggle);
   else
     initToggle();
+})();
+</script>
+<script>
+// Pretraga: izgled prekidača (čuvanje radi AdminController)
+(function() {
+  function initSearchToggle() {
+    const cb = document.getElementById('searchEnabled');
+    const track = document.getElementById('searchToggleTrack');
+    const thumb = document.getElementById('searchToggleThumb');
+    const lbl = document.getElementById('searchToggleLabel');
+    if (!cb || !track || !thumb || !lbl) return;
+    function update() {
+      const on = cb.checked;
+      track.style.background = on ? '#4CAF50' : '#ccc';
+      thumb.style.transform = on ? 'translateX(24px)' : 'translateX(0)';
+      const tm = window.translationManager;
+      lbl.textContent = tm ? tm.t(on ? 'searchOn' : 'searchOff') : (on ? 'Pretraga je UKLJUČENA ✓' : 'Pretraga je ISKLJUČENA');
+      lbl.style.color = on ? '#2e7d32' : '#333';
+    }
+    cb.addEventListener('change', update);
+    window.refreshSearchToggle = update;
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSearchToggle);
+  else initSearchToggle();
 })();
 </script>
 <script>

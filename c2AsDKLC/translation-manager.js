@@ -102,6 +102,7 @@ class TranslationManager {
     this.applyTranslations();
 
     // Osvježi tekst na Footer prekidaču (generiše se posebnim skriptom, van applyTranslations mape)
+    if (typeof window.refreshSearchToggle === 'function') window.refreshSearchToggle();
     if (typeof window.refreshFooterToggleLabel === 'function') {
       window.refreshFooterToggleLabel();
     }
@@ -205,6 +206,8 @@ class TranslationManager {
       { selector: '#sacuvajHeroBtn', textKey: 'save' },
       { selector: '#resetHeroBtn', textKey: 'reset' },
       { selector: '#siteNameHeader', textKey: 'siteNameHeader', keepIcon: true },
+      { selector: '#searchSectionHeader', textKey: 'searchSectionHeader', keepIcon: true },
+      { selector: '#searchToggleHint', textKey: 'searchToggleHint' },
       { selector: '#siteNameHint', textKey: 'siteNameHint' },
       { selector: '#sacuvajNazivBtn', textKey: 'save', keepIcon: true },
       { selector: '#resetNazivBtn', textKey: 'reset', keepIcon: true },

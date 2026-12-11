@@ -251,7 +251,10 @@
       "Komad": "Komad",
       "Svježe sezonsko povrće": "Svježe sezonsko povrće"
     },
-    "allItems": "Svi artikli"
+    "allItems": "Svi artikli",
+    "searchPlaceholder": "Pretraži artikle...",
+    "searchNoResults": "Nema rezultata za",
+    "searchClear": "Obriši pretragu"
   },
   "en": {
     "pageTitle": "Pop's Grill House",
@@ -505,7 +508,10 @@
       "Komad": "Piece",
       "Svježe sezonsko povrće": "Fresh seasonal vegetables"
     },
-    "allItems": "All items"
+    "allItems": "All items",
+    "searchPlaceholder": "Search items...",
+    "searchNoResults": "No results for",
+    "searchClear": "Clear search"
   },
   "de": {
     "pageTitle": "Pops Grillhaus",
@@ -759,6 +765,9 @@
       "Komad": "Stück",
       "Svježe sezonsko povrće": "Frisches Saisongemüse"
     },
-    "allItems": "Alle Artikel"
+    "allItems": "Alle Artikel",
+    "searchPlaceholder": "Artikel suchen...",
+    "searchNoResults": "Keine Ergebnisse für",
+    "searchClear": "Suche löschen"
   }
 }
