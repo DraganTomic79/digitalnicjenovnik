@@ -237,7 +237,7 @@ class MenuApp {
     
     const ikonaVal = item[ikonaField];
     const ikonaHTML = ikonaVal && ikonaVal.startsWith('http')
-      ? `<img src="${ikonaVal}" alt="${item.naziv}" class="${iconClass}" />`
+      ? `<img src="${ikonaVal}" alt="${item.naziv}" class="${iconClass}" loading="lazy" />`
       : `<i class="fas ${(ikonaVal && ikonaVal.startsWith('fa-')) ? ikonaVal : defaultIcon}"></i>`;
     
     // AŽURIRANO: Prevedi naziv (RADI ZA SVE - glavne kategorije, kategorije, podkategorije)
@@ -286,7 +286,7 @@ class MenuApp {
     // AŽURIRANO: Ikona kategorije može biti u 'ikonaKategorije' ili 'ikona' polju
     const _katIkonaVal = kategorija.ikonaKategorije || kategorija.ikona;
     const categoryIcon = _katIkonaVal && _katIkonaVal.startsWith('http')
-      ? `<img src="${_katIkonaVal}" alt="${kategorija.naziv}" class="category-icon" />`
+      ? `<img src="${_katIkonaVal}" alt="${kategorija.naziv}" class="category-icon" loading="lazy" />`
       : `<i class="fas ${(_katIkonaVal && _katIkonaVal.startsWith('fa-')) ? _katIkonaVal : 'fa-folder'}"></i>`;
         
     const totalItems = podkategorije.reduce((sum, podkat) => sum + this.getItemsForSubcategory(podkat.naziv).length, 0);
@@ -317,7 +317,7 @@ class MenuApp {
     // AŽURIRANO: Podkategorija može koristiti 'ikona' ili 'ikonaKategorije'
     const _podIkonaVal = podkategorija.ikona || podkategorija.ikonaKategorije;
     const subcategoryIcon = _podIkonaVal && _podIkonaVal.startsWith('http')
-      ? `<img src="${_podIkonaVal}" alt="${podkategorija.naziv}" class="subcategory-icon" />`
+      ? `<img src="${_podIkonaVal}" alt="${podkategorija.naziv}" class="subcategory-icon" loading="lazy" />`
       : `<i class="fas ${(_podIkonaVal && _podIkonaVal.startsWith('fa-')) ? _podIkonaVal : 'fa-tag'}"></i>`;
         
     const itemsHTML = this.createItemsHTML(artikli);
@@ -437,7 +437,7 @@ class MenuApp {
         });
       }
     }, 10);
-    return `<div class="item-image-wrapper"><img id="${imageId}" src="${item.slikaURL}" alt="${altText}" class="item-image clickable-image" style="cursor: pointer;" /><div class="item-placeholder" style="display: none;"><i class="fas fa-image"></i></div><span class="image-zoom-overlay"><i class="fas fa-expand"></i></span></div>`;
+    return `<div class="item-image-wrapper"><img id="${imageId}" src="${item.slikaURL}" alt="${altText}" class="item-image clickable-image" style="cursor: pointer;" loading="lazy" /><div class="item-placeholder" style="display: none;"><i class="fas fa-image"></i></div><span class="image-zoom-overlay"><i class="fas fa-expand"></i></span></div>`;
   }
 
   /* Otvara modalni prozor sa slikom */

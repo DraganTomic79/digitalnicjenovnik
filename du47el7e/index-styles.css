@@ -1848,3 +1848,7 @@ html, body { height: auto; }
 /* Kafić 4 (bočna traka): na mobilnom polje nije zalijepljeno da ne bi bilo ispod fiksnih dugmadi (meni / jezik) */
 .search-results { padding-left: clamp(14px, 3vw, 34px); padding-right: clamp(14px, 3vw, 34px); }
 @media (max-width: 900px) { .search-box { position: static; } }
+
+
+/* Zatvorene kategorije ne ucitavaju slike dok se ne otvore */
+.accordion-content:not(.active) { display: none; }

@@ -12,7 +12,7 @@ export const CONFIG = {
       podkategorija: { required: true }
     },
     slika: {
-      maxSize: 5 * 1024 * 1024,
+      maxSize: 20 * 1024 * 1024,
       allowedTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp']
     }
   },
