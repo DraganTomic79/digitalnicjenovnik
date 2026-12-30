@@ -224,15 +224,15 @@ function resizeImageFile(file, maxDimension = 500, quality = 0.85) {
       img.onload = () => {
         try {
           const { width, height } = img; const biggerSide = Math.max(width, height);
-          if (biggerSide <= maxDimension) { URL.revokeObjectURL(objectUrl); return resolve(file); } // već dovoljno mala
-          const scale = maxDimension / biggerSide; const newWidth = Math.round(width * scale); const newHeight = Math.round(height * scale);
+          if (biggerSide <= maxDimension && file.type === 'image/webp') { URL.revokeObjectURL(objectUrl); return resolve(file); } // već dovoljno mala
+          const scale = Math.min(1, maxDimension / biggerSide); const newWidth = Math.round(width * scale); const newHeight = Math.round(height * scale);
           const canvas = document.createElement('canvas'); canvas.width = newWidth; canvas.height = newHeight;
           const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, newWidth, newHeight);
-          const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg'; // PNG ostaje PNG (čuva providnost), ostalo -> JPEG
+          const outputType = 'image/webp'; // WebP: mali fajl, čuva providnost
           canvas.toBlob((blob) => {
             URL.revokeObjectURL(objectUrl);
             if (!blob) return resolve(file);
-            const resizedFile = new File([blob], file.name, { type: outputType });
+            const resizedFile = new File([blob], file.name, { type: blob.type }); // neki browseri umjesto WebP vrate PNG
             debug.log(`Slika smanjena: ${width}x${height} (${(file.size/1024).toFixed(0)}KB) -> ${newWidth}x${newHeight} (${(blob.size/1024).toFixed(0)}KB)`);
             resolve(resizedFile);
           }, outputType, quality);
