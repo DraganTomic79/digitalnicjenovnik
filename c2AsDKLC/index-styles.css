@@ -1634,3 +1634,7 @@ body {
 .search-group-head .sg-count { font-size: var(--font-size-small); color: var(--gold-accent); background: rgba(198,166,100,0.12); border-radius: 12px; padding: 2px 10px; }
 .search-empty { text-align: center; padding: var(--spacing-xl) var(--spacing-md); color: var(--text-muted); }
 .search-empty i { font-size: 2rem; color: var(--gold-accent); opacity: .7; margin-bottom: 10px; display: block; }
+
+
+/* Zatvorene kategorije ne ucitavaju slike dok se ne otvore */
+.accordion-content:not(.active) { display: none; }
